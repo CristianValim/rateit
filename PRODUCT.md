@@ -27,15 +27,16 @@ Blind ranking is a known format from video and social media, usually played by h
 ## Operating Context
 
 - One-handed on a phone; desktop also works (tap/click, or number keys 1–9 and 0 for 10).
-- Themes: Tudo (everything), Comida, Vida adulta, Pessoas, Aleatório.
+- Themes: Tudo (everything except adult), Trash, Pessoas, Comida, Vida adulta. A separate "Só adultos" tab holds Kinks; it sits behind an 18+ confirmation (remembered for the browser session), and a challenge link containing adult items asks for the same confirmation.
+- Light and dark mode: follows the system setting, with a toggle in the footer remembered in localStorage.
 - Sharing: plain text (works in WhatsApp) through the phone share sheet, or copied to the clipboard. The text includes a challenge link (`?d=` with item ids) that loads the same ten things in the same order.
 - No storage needed; a round is short-lived.
 
 ## Capabilities and Constraints
 
 - Interface language: Portuguese (written so it reads naturally in Portugal and Brazil). Product name: "Rating às Cegas"; repository `rateit`.
-- Content: about 120 light, everyday items with an emoji each. Edgy is fine (sogra, o ex, segunda-feira); real tragedies and real disasters are not, because the joke must never land on victims.
-- Item ids are their position in the flattened `ITEMS` lists and are used by challenge links: only append new items at the end of a list's category block order (see README).
+- Content: about 140 deliberately trashy items with an emoji each: gross, absurd and dark humour (the owner's call, e.g. "9/11"), plus a kinks list of consensual adult acts only. Never minors, animals or non-consent.
+- Item ids are their position in the flattened `ITEMS` lists (order: trash, pessoas, comida, vida, kinks) and are used by challenge links: only append new items at the end of the last list, or add a new category at the end of `ORDER` (see README).
 
 ## Evidence on Hand
 
@@ -46,4 +47,4 @@ None. No player counts, quotes or claims exist; none may be invented.
 1. One thing at a time; the next one is always a surprise.
 2. A placed score is final. No undo, by design.
 3. The result is made to be pasted into a chat.
-4. Funny, never cruel.
+4. Trash on purpose; adult content stays behind its own tab and 18+ gate.
