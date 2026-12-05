@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rating às Cegas — dá nota sem saber o que vem a seguir</title>
+<meta name="description" content="10 coisas aleatórias, 10 notas de 1 a 10. Cada nota só uma vez. Não sabes o que vem a seguir.">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14110f; --bg2:#1e1a17; --ink:#f4ede4; --muted:#9b9189;
+    --line:#2f2925; --accent:#ff5a36; --accent2:#ffd23f;
+    --r0:#4a6cff; --r10:#ff3d6e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Bricolage Grotesque",system-ui,sans-serif;
+    min-height:100dvh; display:flex; flex-direction:column; align-items:center;
+    background-image:radial-gradient(circle at 20% -10%,#3a1d12 0,transparent 45%),radial-gradient(circle at 110% 30%,#1d1a3a 0,transparent 40%);
+  }
+  .wrap{width:100%;max-width:520px;padding:20px 16px calc(24px + env(safe-area-inset-bottom));flex:1;display:flex;flex-direction:column}
+  .hidden{display:none!important}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* intro */
+  #intro{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px}
+  .logo{font-size:clamp(48px,14vw,78px);font-weight:800;line-height:.9;letter-spacing:-.04em}
+  .logo span{color:var(--accent);display:block}
+  .logo em{font-style:normal;color:var(--accent2)}
+  .rules{list-style:none;display:grid;gap:12px;color:var(--muted);font-size:17px}
+  .rules li{display:flex;gap:12px;align-items:baseline}
+  .rules b{color:var(--ink)}
+  .rules .n{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:13px;min-width:22px}
+  .btn{
+    appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:20px;
+    background:var(--accent);color:#14110f;padding:18px 22px;border-radius:16px;width:100%;
+    box-shadow:0 6px 0 #a3321a;transition:transform .08s,box-shadow .08s;
+  }
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a3321a}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line);font-size:17px;padding:14px}
+  .btn.ghost:active{transform:none;background:var(--bg2)}
+  .modes{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:2px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;cursor:pointer}
+  .chip.on{border-color:var(--accent2);color:var(--accent2)}
+
+  /* game */
+  #game{flex:1;display:flex;flex-direction:column;gap:14px}
+  .top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+  .progress{display:flex;gap:4px}
+  .progress i{width:14px;height:6px;border-radius:3px;background:var(--line)}
+  .progress i.done{background:var(--accent)}
+  .progress i.now{background:var(--accent2)}
+  .card{
+    background:var(--ink);color:#14110f;border-radius:22px;padding:22px 20px 24px;
+    text-align:center;min-height:168px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;
+    box-shadow:0 14px 40px -12px #000;transform-origin:50% 100%;
+  }
+  .card .emoji{font-size:58px;line-height:1}
+  .card .name{font-size:clamp(24px,7vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .card .hint{font-size:13px;color:#6d625a;font-family:"JetBrains Mono",monospace}
+  .card.enter{animation:enter .35s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes enter{from{transform:translateY(30px) rotate(-4deg) scale(.9);opacity:0}to{transform:none;opacity:1}}
+
+  .board{display:flex;flex-direction:column;gap:6px;flex:1}
+  .slot{
+    display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 10px 6px 6px;
+    border:2px dashed var(--line);border-radius:14px;background:transparent;color:var(--ink);
+    font:inherit;text-align:left;cursor:pointer;width:100%;transition:border-color .15s,background .15s;
+  }
+  .slot .num{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;width:40px;height:34px;border-radius:9px;
+    display:grid;place-items:center;flex:none;color:#14110f;
+  }
+  .slot .what{font-weight:700;font-size:16px;color:var(--muted);flex:1;line-height:1.15}
+  .slot.empty:hover,.slot.empty:focus-visible{border-color:var(--accent2);outline:none}
+  .slot.empty:active{background:var(--bg2)}
+  .slot.filled{border-style:solid;background:var(--bg2);cursor:default}
+  .slot.filled .what{color:var(--ink)}
+  .slot.pop{animation:pop .4s ease}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+  /* result */
+  #result{flex:1;display:flex;flex-direction:column;gap:16px}
+  #result h2{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  #result h2 span{color:var(--accent)}
+  .verdict{color:var(--muted);font-size:16px}
+  .actions{display:grid;gap:10px;margin-top:auto}
+  .toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(120px);background:var(--accent2);color:#14110f;font-weight:800;padding:12px 18px;border-radius:12px;transition:transform .25s;z-index:9}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="intro">
+    <h1 class="logo">Rating<span>às <em>cegas</em></span></h1>
+    <ul class="rules">
+      <li><span class="n">01</span><span>Vão aparecer <b>10 coisas aleatórias</b>, uma de cada vez.</span></li>
+      <li><span class="n">02</span><span>Dá-lhes uma nota de <b>1 a 10</b>. Cada número <b>só pode ser usado uma vez</b>.</span></li>
+      <li><span class="n">03</span><span><b>Não sabes o que vem a seguir</b> e não dá para mudar. Boa sorte.</span></li>
+    </ul>
+    <div>
+      <p class="mono" style="color:var(--muted);font-size:12px;margin-bottom:8px">TEMA</p>
+      <div class="modes" id="modes"></div>
+    </div>
+    <button class="btn" id="startBtn">Começar 🎲</button>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="top"><span class="mono" id="counter">1 / 10</span><div class="progress" id="progress"></div></div>
+    <div class="card" id="card"><div class="emoji" id="cEmoji"></div><div class="name" id="cName"></div><div class="hint">onde é que isto fica?</div></div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section id="result" class="hidden">
+    <h2>O teu <span>ranking</span></h2>
+    <p class="verdict" id="verdict"></p>
+    <div class="board" id="finalBoard"></div>
+    <div class="actions">
+      <button class="btn" id="shareBtn">Partilhar resultado 📤</button>
+      <button class="btn ghost" id="againBtn">Jogar outra vez</button>
+    </div>
+  </section>
+
+  <footer>feito para discussões desnecessárias</footer>
+</div>
+<div class="toast" id="toast">Copiado!</div>
+
+<script>
+const ITEMS = {
+  comida: [
+    ["🥧","Pastel de nata"],["🍕","Pizza com ananás"],["🐟","Bacalhau com natas"],["🥪","Francesinha"],["🍝","Esparguete partido"],
+    ["🧀","Pão de queijo"],["🍫","Brigadeiro"],["🥗","Salada sem molho"],["🍣","Sushi de supermercado"],["🍔","Hambúrguer às 4 da manhã"],
+    ["🥥","Água de coco"],["🫒","Azeitonas"],["🍲","Caldo verde"],["🌶️","Piri-piri"],["🥩","Picanha"],
+    ["🍟","Batata frita mole"],["🥛","Leite com cereais primeiro"],["🧇","Waffle"],["🦐","Coxinha"],["🍌","Banana demasiado madura"],
+    ["🥦","Brócolos"],["☕","Café de máquina do escritório"],["🍷","Vinho do Porto"],["🥤","Guaraná"],["🍰","Bolo de aniversário de outra pessoa"],
+    ["🌮","Açaí"],["🥚","Ovo estrelado"],["🫘","Feijoada"],["🧂","Comida sem sal"],["🍞","Pão de forma"]
+  ],
+  vida: [
+    ["📅","Segunda-feira"],["⏰","Despertador às 6h"],["📞","Chamada que podia ser email"],["🧾","IRS"],["🚿","Água fria no banho"],
+    ["🛏️","Sesta de domingo"],["🧦","Meia molhada"],["🔌","Telemóvel com 1%"],["🦟","Mosquito às 3 da manhã"],["🚗","Procurar estacionamento"],
+    ["🧺","Dobrar roupa"],["🎂","Fazer 30 anos"],["📦","Encomenda que chegou"],["🏖️","Férias de agosto"],["🧑‍🍳","Lavar a loiça"],
+    ["🔑","Perder as chaves"],["🚌","Autocarro atrasado"],["🌧️","Chuva sem guarda-chuva"],["💤","Insónia"],["🏠","Renda em Lisboa"],
+    ["🧹","Limpar a casa"],["💸","Dia de pagamento"],["🤧","Constipação"],["🦷","Dentista"],["🎉","Sexta-feira às 18h"],
+    ["🛒","Supermercado ao sábado"],["📺","Escolher o que ver na Netflix"],["🐕","Cão a ladrar às 7h"],["🧊","Gelo no copo"],["☀️","Calor de 40 graus"]
+  ],
+  pessoas: [
+    ["👵","Sogra"],["💔","O ex"],["👶","Bebé a chorar no avião"],["🧑‍💼","Chefe no Teams"],["🗣️","Quem fala alto ao telemóvel"],
+    ["🏋️","Pessoal do ginásio às 6h"],["📸","Influencer"],["🚕","Taxista com opiniões"],["🧓","Tio no jantar de Natal"],["🐈","Gato que te ignora"],
+    ["🎤","Amigo que canta no karaoke"],["👯","Grupo de WhatsApp da família"],["🧑‍🏫","Professor de matemática"],["🕺","Quem dança mal mas com confiança"],["🤓","Colega que responde a tudo"],
+    ["🛵","Estafeta da Glovo"],["👮","Fiscal da EMEL"],["🧑‍🔧","Canalizador que não aparece"],["🧛","Vizinho de cima"],["🦸","Mãe"],
+    ["🙋","Quem pergunta no fim da reunião"],["🎮","Primo de 12 anos no online"],["💅","Melhor amiga"],["🧔","Barbeiro"],["🕵️","Quem lê mensagens e não responde"]
+  ],
+  random: [
+    ["🦆","Patos"],["🧱","Lego no pé"],["🪿","Gansos"],["🎻","Flauta da escola"],["🌍","Terra plana"],
+    ["🦈","Tubarões"],["🪐","Plutão"],["🤖","Inteligência artificial"],["📠","Fax"],["🧲","Ímanes de frigorífico"],
+    ["🎢","Montanha-russa"],["🐌","Caracóis"],["🎃","Halloween"],["🦄","Unicórnios"],["🧻","Papel higiénico de uma folha"],
+    ["🪑","Cadeira de plástico"],["🎵","Música do Tik Tok"],["🧠","Pensar no banho"],["🛸","Extraterrestres"],["🦖","Dinossauros"],
+    ["⚽","Penáltis"],["🕹️","Nokia 3310"],["🪥","Escova de dentes elétrica"],["🧩","Puzzle de 1000 peças"],["🎅","Pai Natal"],
+    ["🐦","Pombos"],["🍀","Superstições"],["📻","Rádio no carro"],["🌊","Mar gelado"],["🧙","Harry Potter"],
+    ["⛪","Missa às 8h"],["🎰","Euromilhões"],["🔦","Lanterna do telemóvel"],["🏰","Sintra"],["🛋️","Sofá"]
+  ]
+};
+const MODES = [["tudo","🎲 Tudo"],["comida","🍽️ Comida"],["vida","🫠 Vida adulta"],["pessoas","🧍 Pessoas"],["random","🌀 Aleatório"]];
+const SLOTS = 10;
+const colorFor = n => {
+  // 1 = azul frio, 10 = rosa quente
+  const a=[74,108,255], b=[255,61,110], t=n/(SLOTS-1);
+  return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")})`;
+};
+const $ = id => document.getElementById(id);
+let mode="tudo", deck=[], idx=0, placed=Array(SLOTS).fill(null), locked=false;
+
+function renderModes(){
+  $("modes").innerHTML = MODES.map(([k,l])=>`<button class="chip ${k===mode?"on":""}" data-m="${k}">${l}</button>`).join("");
+  $("modes").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{mode=c.dataset.m;renderModes();});
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function start(){
+  const pool = mode==="tudo" ? Object.values(ITEMS).flat() : ITEMS[mode];
+  deck = shuffle([...pool]).slice(0,SLOTS);
+  idx=0; placed=Array(SLOTS).fill(null); locked=false;
+  $("intro").classList.add("hidden"); $("result").classList.add("hidden"); $("game").classList.remove("hidden");
+  renderBoard($("board"), true); showCard();
+}
+function showCard(){
+  const [e,n]=deck[idx];
+  $("cEmoji").textContent=e; $("cName").textContent=n;
+  const c=$("card"); c.classList.remove("enter"); void c.offsetWidth; c.classList.add("enter");
+  $("counter").textContent=`${idx+1} / ${SLOTS}`;
+  $("progress").innerHTML=Array.from({length:SLOTS},(_,i)=>`<i class="${i<idx?"done":i===idx?"now":""}"></i>`).join("");
+}
+function renderBoard(el, interactive){
+  el.innerHTML="";
+  for(let n=SLOTS-1;n>=0;n--){
+    const it=placed[n];
+    const b=document.createElement(interactive?"button":"div");
+    b.className="slot "+(it?"filled":"empty");
+    b.innerHTML=`<span class="num" style="background:${colorFor(n)}">${n+1}</span><span class="what">${it?it[0]+" "+it[1]:""}</span>`;
+    if(interactive && !it){ b.onclick=()=>place(n,b); b.setAttribute("aria-label","Dar nota "+(n+1)); }
+    el.appendChild(b);
+  }
+}
+function place(n){
+  if(locked||placed[n]) return;
+  locked=true;
+  placed[n]=deck[idx];
+  if(navigator.vibrate) navigator.vibrate(15);
+  renderBoard($("board"), true);
+  const slot=[...$("board").children][SLOTS-1-n]; slot.classList.add("pop");
+  idx++;
+  setTimeout(()=>{ locked=false; idx<SLOTS ? showCard() : finish(); }, 280);
+}
+const VERDICTS=[
+  "Opiniões fortes. Ninguém pediu, mas estão aqui.",
+  "Isto vai dar discussão no grupo.",
+  "Ranking certificado por ninguém.",
+  "A sorte não estava do teu lado. Ou estava?",
+  "Juro que o próximo ia ser melhor.",
+  "Arrependimento: 7/10.",
+  "Um crítico de respeito."
+];
+function finish(){
+  $("game").classList.add("hidden"); $("result").classList.remove("hidden");
+  $("verdict").textContent=VERDICTS[Math.floor(Math.random()*VERDICTS.length)];
+  renderBoard($("finalBoard"), false);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function shareText(){
+  let t="🎲 O meu Rating às Cegas:\n\n";
+  for(let n=SLOTS-1;n>=0;n--) t+=`${String(n+1).padStart(2," ")} · ${placed[n][0]} ${placed[n][1]}\n`;
+  return t+"\nJoga tu: "+location.href.split("#")[0];
+}
+async function share(){
+  const text=shareText();
+  if(navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e.name==="AbortError") return; } }
+  try{ await navigator.clipboard.writeText(text); toast("Copiado! Cola no WhatsApp 📋"); }
+  catch{ toast("Não deu para copiar 😕"); }
+}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+
+renderModes();
+$("startBtn").onclick=start;
+$("againBtn").onclick=start;
+$("shareBtn").onclick=share;
+</script>
+</body>
+</html>
