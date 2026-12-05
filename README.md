@@ -9,4 +9,6 @@ Site: https://cristianvalim.github.io/rateit/
 - Dois modos: normal (tudo misturado) e kink (só kinks, pede confirmação de 18+).
 - 1 = preferido (no topo), 10 = o pior.
 - Modo escuro: segue o telemóvel, com botão no rodapé.
+- Idiomas: português do Brasil e inglês. Padrão = idioma do aparelho; botão no rodapé para trocar. Cada item é `[emoji, pt-BR, en]`; os textos da interface estão em `T`.
+- Ecrã de jogo: layout B (cartão grande + teclado 2×5).
 - Deploy automático no push para `main` (`.github/workflows/pages.yml`).

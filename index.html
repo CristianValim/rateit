@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rating às Cegas</title>
-<meta name="description" content="10 coisas aleatórias, notas de 1 a 10, cada nota só uma vez. Não sabes o que vem a seguir.">
+<title>Rating às Cegas · Blind Rating</title>
+<meta name="description" content="10 coisas aleatórias, lugares de 1 a 10, cada lugar uma vez só. / 10 random things, ranked 1 to 10, each spot used once.">
 <meta name="theme-color" content="#f1ece2">
-<meta property="og:title" content="Rating às Cegas">
-<meta property="og:description" content="Dá nota a 10 coisas sem saber o que vem a seguir. Depois desafia um amigo.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='14' y='8' width='72' height='62' rx='6' fill='%23fffdf8' stroke='%2317140f' stroke-width='8'/><rect x='44' y='70' width='12' height='26' fill='%2317140f'/><text x='50' y='54' font-family='Arial Black' font-size='40' text-anchor='middle' fill='%2317140f'>10</text></svg>">
+<meta property="og:title" content="Rating às Cegas · Blind Rating">
+<meta property="og:description" content="Ranqueie 10 coisas sem saber o que vem depois. / Rank 10 things without knowing what comes next.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='14' y='8' width='72' height='62' rx='6' fill='%23fffdf8' stroke='%2317140f' stroke-width='8'/><rect x='44' y='70' width='12' height='26' fill='%2317140f'/><text x='50' y='54' font-family='Arial Black' font-size='40' text-anchor='middle' fill='%2317140f'>1</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Instrument+Sans:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
 <style>
 :root{
   --paper:#f1ece2; --sheet:#fffdf8; --ink:#17140f; --ink-soft:#5b544a; --rule-light:#d6cdbd;
-  --red:#e3342f; --red-d:#b8211d; --hl:#ffd84a;
+  --red:#e3342f; --red-d:#b8211d; --hl:#ffd84a; --on-hl:#17140f;
   --rule:3px solid var(--ink);
   --ease:cubic-bezier(.16,1,.3,1);
   --f-print:"Bowlby One","Arial Black",sans-serif;
@@ -34,123 +34,100 @@
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .8 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   color-scheme:dark;
 }
-[data-theme="dark"] .cue::before,[data-theme="dark"] .stamp{mix-blend-mode:normal}
-[data-theme="dark"] .cue::before{opacity:.85}
+[data-theme="dark"] .tape,[data-theme="dark"] .stamp{mix-blend-mode:normal}
 [data-theme="dark"] .cue{box-shadow:0 12px 24px -12px rgba(0,0,0,.8)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}
-body{
-  background:var(--paper) var(--grain); color:var(--ink); font:16px/1.45 var(--f-body);
-  min-height:100dvh; display:flex; justify-content:center;
-}
+body{background:var(--paper) var(--grain);color:var(--ink);font:16px/1.45 var(--f-body);min-height:100dvh;display:flex;justify-content:center}
 .wrap{width:100%;max-width:480px;padding:calc(18px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100dvh}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--hl);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
 .label{font:700 12px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
-.tnum{font-variant-numeric:tabular-nums}
 
-/* ---------- buttons: printed slabs ---------- */
-.btn{
-  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;
-  border:var(--rule);border-radius:0;background:var(--sheet);color:var(--ink);
-  font:20px/1 var(--f-print);text-transform:uppercase;letter-spacing:.01em;
-  box-shadow:3px 3px 0 var(--ink);transition:transform .12s var(--ease),box-shadow .12s var(--ease);
-}
+/* buttons: printed slabs */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border:var(--rule);border-radius:0;background:var(--sheet);color:var(--ink);font:20px/1 var(--f-print);text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
 .btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .btn.primary{background:var(--red);color:#fffdf8}
-.btn:disabled{opacity:.4;pointer-events:none}
 .btn.small{height:48px;font-size:16px}
+.btn.adult{border-color:var(--red-d);color:var(--red-d);box-shadow:3px 3px 0 var(--red-d)}
+.btn.adult:active{box-shadow:0 0 0 var(--red-d)}
 
-/* ---------- intro ---------- */
-#intro{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px}
-.mast{font:clamp(56px,17vw,92px)/.9 var(--f-print);text-transform:uppercase;letter-spacing:-.01em}
-.mast .hl{display:inline-block;background:var(--hl);color:#17140f;padding:0 .08em;margin-left:-.08em;transform:rotate(-1.5deg)}
-.mast .pen{display:block;font:clamp(30px,9vw,44px)/1 var(--f-pen);text-transform:none;color:var(--red);margin-top:10px;transform:rotate(-3deg);transform-origin:left}
+/* intro */
+#intro{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.mast{font:clamp(52px,16vw,88px)/.9 var(--f-print);text-transform:uppercase}
+.mast .hl{display:inline-block;background:var(--hl);color:var(--on-hl);padding:0 .08em;margin-left:-.08em;transform:rotate(-1.5deg)}
+.mast .sub{display:block;font:clamp(28px,8.5vw,42px)/1 var(--f-pen);text-transform:none;color:var(--red);margin-top:10px;transform:rotate(-3deg);transform-origin:left}
 .sheet-rules{border:var(--rule);background:var(--sheet) var(--grain);list-style:none}
 .sheet-rules li{display:grid;grid-template-columns:44px 1fr;align-items:center;min-height:54px;border-top:1.5px solid var(--rule-light);padding-right:14px;font-size:17px;line-height:1.3}
 .sheet-rules li:first-child{border-top:0}
-.sheet-rules .n{font:18px/1 var(--f-print);text-align:center;align-self:stretch;display:grid;place-items:center;border-right:var(--rule);margin-right:14px}
-.sheet-rules b{font-weight:700}
-.dare{border:var(--rule);background:var(--hl);color:#17140f;padding:12px 14px;font-weight:600;transform:rotate(-1deg)}
+.sheet-rules .n{font:18px/1 var(--f-print);align-self:stretch;display:grid;place-items:center;border-right:var(--rule);margin-right:14px}
+.note{border:var(--rule);background:var(--hl);color:var(--on-hl);padding:12px 14px;font-weight:600}
+.dare{transform:rotate(-1deg)}
 .modes{display:grid;gap:12px}
-.btn.adult{border-color:var(--red-d);color:var(--red-d);box-shadow:3px 3px 0 var(--red-d)}
-.gate-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gate{border:3px solid var(--red);background:var(--sheet);padding:14px;display:grid;gap:12px}
-.themes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:0;background:var(--sheet);font:600 15px/1 var(--f-body)}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.gate-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
-/* ---------- game ---------- */
-#game{flex:1;display:flex;flex-direction:column;gap:14px}
+/* game: layout B, "teclado" */
+#game{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.count{font:18px/1 var(--f-print)}
+.count{font:18px/1 var(--f-print);font-variant-numeric:tabular-nums}
 .count small{font:600 14px var(--f-body);color:var(--ink-soft)}
-.ticks{display:flex;gap:4px}
-.ticks i{width:16px;height:10px;border:2px solid var(--ink);background:var(--sheet)}
-.ticks i.done{background:var(--ink)}
-.ticks i.now{background:var(--hl)}
-
-.cue{
-  position:relative;background:var(--sheet) var(--grain);border:var(--rule);
-  padding:26px 18px 20px;min-height:144px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;
-  transform:rotate(-1.5deg);box-shadow:0 12px 24px -14px rgba(23,20,15,.5);margin:6px 4px 4px;
-}
-.cue::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:24px;margin-left:-46px;background:var(--hl);opacity:.9;transform:rotate(2deg);mix-blend-mode:multiply}
-.cue .emoji{font-size:44px;line-height:1}
-.cue .name{font:clamp(26px,8vw,34px)/.98 var(--f-print);text-transform:uppercase;text-wrap:balance;max-width:16ch}
+.link{min-height:44px;padding:0 2px;border:0;background:none;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.cue{flex:1;min-height:0;position:relative;border:var(--rule);background:var(--sheet) var(--grain);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px 18px;text-align:center;transform:rotate(-1.2deg);box-shadow:0 12px 24px -14px rgba(23,20,15,.5);margin:8px 4px 0}
+.tape{position:absolute;top:-13px;left:50%;width:110px;height:26px;margin-left:-55px;background:var(--hl);transform:rotate(2deg);mix-blend-mode:multiply;opacity:.92}
+.cue .emoji{font-size:clamp(64px,22vw,96px);line-height:1}
+.cue .name{font:clamp(30px,10.5vw,50px)/.94 var(--f-print);text-transform:uppercase;text-wrap:balance;max-width:14ch;overflow-wrap:anywhere}
 .cue.in{animation:cueIn .32s var(--ease)}
-@keyframes cueIn{from{opacity:0;transform:translateY(24px) rotate(2deg)}to{opacity:1;transform:rotate(-1.5deg)}}
+@keyframes cueIn{from{opacity:0;transform:translateY(24px) rotate(2deg)}to{opacity:1;transform:rotate(-1.2deg)}}
+.scale{text-align:center;font-size:15px;color:var(--ink-soft)}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.key{height:64px;border:var(--rule);border-radius:0;background:var(--sheet);box-shadow:3px 3px 0 var(--ink);font:26px/1 var(--f-print);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;transition:transform .12s var(--ease),box-shadow .12s var(--ease),background .2s var(--ease)}
+.key:not(:disabled):active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+@media (hover:hover){.key:not(:disabled):hover{background:var(--hl);color:var(--on-hl)}}
+.key:disabled{background:var(--ink);color:var(--sheet);box-shadow:none;cursor:default;transform:translate(3px,3px)}
+.key:disabled .num{font-size:16px;opacity:.55;text-decoration:line-through}
+.key .em{font-size:22px;line-height:1}
+.key.just{animation:press .26s var(--ease)}
+@keyframes press{from{transform:translate(0,0) scale(1.08)}to{transform:translate(3px,3px)}}
 
+/* sheet (peek + result) */
 .board{display:flex;flex-direction:column;border:var(--rule);background:var(--sheet) var(--grain)}
-.line{
-  display:grid;grid-template-columns:58px 1fr;align-items:stretch;min-height:48px;width:100%;
-  border:0;border-top:1.5px solid var(--rule-light);background:transparent;text-align:left;padding:0;
-}
+.line{display:grid;grid-template-columns:52px 1fr;min-height:46px;border-top:1.5px solid var(--rule-light)}
 .line:first-child{border-top:0}
-.paddle{display:grid;place-items:center;border-right:var(--rule);font:22px/1 var(--f-print);font-variant-numeric:tabular-nums;background:var(--sheet);transition:background .2s var(--ease),color .2s var(--ease)}
-.entry{display:flex;align-items:center;padding:4px 12px;position:relative;min-width:0}
-.line.empty .entry::after{content:"";position:absolute;left:12px;right:12px;bottom:12px;border-bottom:1.5px dashed var(--rule-light)}
-button.line.empty:hover .entry,button.line.empty:focus-visible .entry{background:var(--hl)}
-[data-theme="dark"] button.line.empty:hover .entry,[data-theme="dark"] button.line.empty:focus-visible .entry,[data-theme="dark"] button.line.empty:active .entry{background:rgba(255,216,74,.22)}
-button.line.empty:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--ink)}
-button.line.empty:active .entry{background:var(--hl)}
+.paddle{display:grid;place-items:center;border-right:var(--rule);font:20px/1 var(--f-print);font-variant-numeric:tabular-nums}
 .line.used .paddle{background:var(--ink);color:var(--sheet)}
-.pen{font:19px/1.1 var(--f-pen);color:var(--red);overflow:hidden;text-overflow:ellipsis}
-.line.just .pen{animation:write .26s var(--ease) both}
-@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.line.just .paddle{animation:flip .26s var(--ease)}
-@keyframes flip{from{transform:scaleX(.2)}to{transform:none}}
-.hint{text-align:center;font-size:14px;color:var(--ink-soft)}
+.entry{display:flex;align-items:center;gap:8px;padding:4px 12px;min-width:0}
+.line.empty .entry::after{content:"";flex:1;border-bottom:1.5px dashed var(--rule-light);margin-top:16px}
+.pen{font:18px/1.1 var(--f-pen);color:var(--red);overflow-wrap:anywhere}
+.theirs{margin-left:auto;padding-left:10px;font:600 13px var(--f-body);color:var(--ink-soft);white-space:nowrap}
+.peek{position:fixed;inset:0;z-index:4;background:rgba(23,20,15,.55);display:flex;align-items:flex-end;justify-content:center}
+.peek-in{width:100%;max-width:480px;max-height:92dvh;overflow:auto;background:var(--paper) var(--grain);border-top:var(--rule);padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px;animation:up .26s var(--ease)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.peek-head{display:flex;justify-content:space-between;align-items:center}
+.peek-head h2{font:24px/1 var(--f-print);text-transform:uppercase}
 
-/* ---------- result ---------- */
+/* result */
 #result{flex:1;display:flex;flex-direction:column;gap:16px}
 .res-head{position:relative;padding-top:6px}
-.res-head h2{font:clamp(40px,12vw,58px)/.92 var(--f-print);text-transform:uppercase}
-.res-head p{margin-top:8px;color:var(--ink-soft);font-size:17px;max-width:32ch}
-.stamp{
-  position:absolute;right:4px;top:0;border:4px solid var(--red-d);color:var(--red-d);
-  font:18px/1 var(--f-print);letter-spacing:.06em;padding:8px 10px 6px;transform:rotate(-8deg);mix-blend-mode:multiply;
-}
+.res-head h2{font:clamp(40px,12vw,58px)/.92 var(--f-print);text-transform:uppercase;max-width:8ch}
+.res-head p{margin-top:8px;color:var(--ink-soft);font-size:17px;max-width:30ch}
+.stamp{position:absolute;right:4px;top:0;border:4px solid var(--red-d);color:var(--red-d);font:18px/1 var(--f-print);letter-spacing:.06em;padding:8px 10px 6px;transform:rotate(-8deg);mix-blend-mode:multiply;text-transform:uppercase}
 .stamp.in{animation:stamp .3s var(--ease)}
 @keyframes stamp{from{opacity:0;transform:rotate(-8deg) scale(1.4)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
-.vs{border:var(--rule);background:var(--hl);color:#17140f;padding:12px 14px;font-weight:600}
-.vs b{font-family:var(--f-print);font-weight:400}
-.line .theirs{margin-left:auto;padding-left:10px;font:600 13px var(--f-body);color:var(--ink-soft);white-space:nowrap}
 .actions{display:grid;gap:12px;margin-top:auto;padding-top:6px}
+
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:var(--paper);padding:12px 18px;font-weight:600;box-shadow:0 8px 20px -8px rgba(23,20,15,.5);transition:transform .25s var(--ease);z-index:5}
 .toast.show{transform:translate(-50%,0);visibility:visible}
-footer{padding-top:18px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft)}
-.mode{height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font:600 14px var(--f-body)}
+footer{padding-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft)}
+.prefs{display:flex;gap:8px}
+.pref{height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font:600 14px var(--f-body)}
 
 body.playing .wrap{height:100dvh;min-height:0}
 body.playing footer{display:none}
-body.playing #game{min-height:0}
-body.playing .board{flex:1;min-height:0}
-body.playing .line{flex:1 1 0;min-height:0}
 @media (max-height:700px){
-  .line{min-height:40px}.paddle{font-size:19px}.pen{font-size:17px}
-  .cue{min-height:104px;padding:20px 14px 12px;gap:4px}.cue .emoji{font-size:32px}.cue .name{font-size:24px}
+  .key{height:54px;font-size:22px}.key .em{font-size:18px}
+  .cue{padding:20px 14px;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -159,103 +136,191 @@ body.playing .line{flex:1 1 0;min-height:0}
 <div class="wrap">
 
   <section id="intro">
-    <h1 class="mast"><span class="hl">Rating</span><br>às cegas<span class="pen">sem saber o que vem…</span></h1>
-    <p class="dare" id="dare" hidden></p>
+    <h1 class="mast"><span class="hl" data-t="title1"></span><br><span data-t="title2"></span><span class="sub" data-t="tagline"></span></h1>
+    <p class="note dare" id="dare" hidden data-t="dare"></p>
     <ol class="sheet-rules">
-      <li><span class="n">1</span><span>Vão aparecer <b>10 coisas</b>, uma de cada vez.</span></li>
-      <li><span class="n">2</span><span>Põe cada uma num lugar: <b>1 é o teu preferido</b>, 10 é o fundo do poço. Cada lugar <b>só uma vez</b>.</span></li>
-      <li><span class="n">3</span><span><b>Não dá para mudar.</b> E não sabes o que vem a seguir.</span></li>
+      <li><span class="n">1</span><span data-t="rule1"></span></li>
+      <li><span class="n">2</span><span data-t="rule2"></span></li>
+      <li><span class="n">3</span><span data-t="rule3"></span></li>
     </ol>
     <div class="gate" id="gate" hidden>
-      <p><b>Modo kink: só para adultos.</b> Fetiches e sexo, em modo piada. Confirmas que tens 18 anos ou mais?</p>
-      <div class="gate-actions"><button class="btn small primary" id="gateBtn">Tenho 18+</button><button class="btn small" id="gateNo">Voltar</button></div>
+      <p data-t="gateText"></p>
+      <div class="gate-actions"><button class="btn small primary" id="gateBtn" data-t="gateYes"></button><button class="btn small" id="gateNo" data-t="gateNo"></button></div>
     </div>
     <div class="modes" id="modes">
-      <button class="btn primary" id="startBtn">Jogar</button>
-      <button class="btn adult" id="kinkBtn">🔞 Modo kink</button>
+      <button class="btn primary" id="startBtn"></button>
+      <button class="btn adult" id="kinkBtn" data-t="kinkMode"></button>
     </div>
   </section>
 
   <section id="game" hidden>
     <div class="top">
-      <p class="count tnum" id="count" aria-live="polite"></p>
-      <div class="ticks" id="ticks" aria-hidden="true"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <button class="link" id="peekBtn"></button>
     </div>
-    <div class="cue" id="cue" aria-live="polite"><div class="emoji" id="cueEmoji"></div><div class="name" id="cueName"></div></div>
-    <div class="board" id="board"></div>
-      </section>
+    <div class="cue" id="cue" aria-live="polite"><span class="tape" aria-hidden="true"></span><p class="label" data-t="next"></p><div class="emoji" id="cueEmoji"></div><div class="name" id="cueName"></div></div>
+    <p class="scale" data-t="scale"></p>
+    <div class="pad" id="pad"></div>
+  </section>
 
   <section id="result" hidden>
     <div class="res-head">
-      <span class="stamp" id="stamp">Veredito</span>
-      <h2>A tua<br>folha</h2>
+      <span class="stamp" id="stamp" data-t="stamp"></span>
+      <h2 data-t="resTitle"></h2>
       <p id="verdict"></p>
     </div>
-    <p class="vs" id="vs" hidden></p>
+    <p class="note" id="vs" hidden></p>
     <div class="board" id="finalBoard"></div>
     <div class="actions">
-      <button class="btn primary" id="shareBtn">Partilhar e desafiar</button>
-      <button class="btn small" id="againBtn">Jogar outra vez</button>
+      <button class="btn primary" id="shareBtn" data-t="share"></button>
+      <button class="btn small" id="againBtn" data-t="again"></button>
     </div>
   </section>
 
-  <footer><button class="mode" id="modeBtn" aria-pressed="false"></button><span>feito para discussões desnecessárias</span></footer>
+  <footer>
+    <div class="prefs">
+      <button class="pref" id="langBtn"></button>
+      <button class="pref" id="modeBtn" aria-pressed="false"></button>
+    </div>
+    <span data-t="footer"></span>
+  </footer>
+</div>
+
+<div class="peek" id="peek" hidden>
+  <div class="peek-in" role="dialog" aria-modal="true" aria-labelledby="peekTitle">
+    <div class="peek-head"><h2 id="peekTitle" data-t="peekTitle"></h2><button class="link" id="peekClose" data-t="close"></button></div>
+    <div class="board" id="peekBoard"></div>
+  </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-/* Item ids = position in ALL (categories in this order, items in list order).
+/* ---------- text ---------- */
+const T = {
+  pt: {
+    htmlLang: "pt-BR", docTitle: "Rating às Cegas",
+    title1: "Rating", title2: "às cegas", tagline: "sem saber o que vem…",
+    rule1: "Vão aparecer <b>10 coisas</b>, uma de cada vez.",
+    rule2: "Coloque cada uma num lugar: <b>1 é o seu favorito</b>, 10 é o fundo do poço. Cada lugar <b>uma vez só</b>.",
+    rule3: "<b>Não dá pra mudar.</b> E você não sabe o que vem depois.",
+    play: "Jogar", accept: "Aceitar desafio", kinkMode: "🔞 Modo kink",
+    gateText: "<b>Modo kink: só para adultos.</b> Fetiches e sexo, na zoeira. Você confirma que tem 18 anos ou mais?",
+    gateYes: "Tenho 18+", gateNo: "Voltar",
+    dare: "Você foi desafiado: vai receber as mesmas 10 coisas, na mesma ordem. No final, vê a sintonia de vocês.",
+    next: "O próximo concorrente", scale: "1 = favorito · 10 = fundo do poço",
+    peek: n => `Ver minha folha (${n})`, peekTitle: "Sua folha", close: "Fechar",
+    used: (n, it) => `${n}: ${it} (usado)`, place: n => `Colocar no lugar ${n}`,
+    stamp: "Veredito", resTitle: "Sua folha",
+    verdicts: ["Opiniões fortes. Ninguém pediu.", "Isso vai dar briga no grupo.", "Ranking certificado por ninguém.", "Arrependimento estimado: 7 de 10.", "Um júri difícil de agradar.", "Jura que o próximo ia ser pior."],
+    vs: (pct, same) => `Sintonia com seu amigo: <b>${pct}%</b> · ${same} ${same === 1 ? "lugar igual" : "lugares iguais"}`,
+    friend: "amigo",
+    share: "Compartilhar e desafiar", again: "Jogar de novo",
+    shareHead: "🎲 Rating às Cegas — minha folha (1 = favorito):", shareDare: "As mesmas 10 coisas, às cegas. Te desafio:",
+    copied: "Copiado. Cola no grupo.", copyFail: "Não deu pra copiar.",
+    footer: "feito para discussões desnecessárias",
+    lang: "English", dark: "☾ Modo escuro", light: "☀ Modo claro"
+  },
+  en: {
+    htmlLang: "en", docTitle: "Blind Rating",
+    title1: "Blind", title2: "rating", tagline: "no idea what's next…",
+    rule1: "<b>10 things</b> will show up, one at a time.",
+    rule2: "Put each one in a spot: <b>1 is your favorite</b>, 10 is rock bottom. Each spot <b>only once</b>.",
+    rule3: "<b>No take-backs.</b> And you don't know what's coming next.",
+    play: "Play", accept: "Accept the challenge", kinkMode: "🔞 Kink mode",
+    gateText: "<b>Kink mode: adults only.</b> Fetishes and sex, just for laughs. Do you confirm you're 18 or older?",
+    gateYes: "I'm 18+", gateNo: "Back",
+    dare: "You've been challenged: you'll get the same 10 things, in the same order. At the end you'll see how in sync you are.",
+    next: "Next contestant", scale: "1 = favorite · 10 = rock bottom",
+    peek: n => `See my sheet (${n})`, peekTitle: "Your sheet", close: "Close",
+    used: (n, it) => `${n}: ${it} (used)`, place: n => `Put in spot ${n}`,
+    stamp: "Verdict", resTitle: "Your sheet",
+    verdicts: ["Strong opinions. Nobody asked.", "This is starting a fight in the group chat.", "Ranking certified by no one.", "Estimated regret: 7 out of 10.", "A tough judge to please.", "Swore the next one would be worse."],
+    vs: (pct, same) => `In sync with your friend: <b>${pct}%</b> · ${same} matching ${same === 1 ? "spot" : "spots"}`,
+    friend: "friend",
+    share: "Share and challenge", again: "Play again",
+    shareHead: "🎲 Blind Rating — my sheet (1 = favorite):", shareDare: "Same 10 things, blind. I dare you:",
+    copied: "Copied. Paste it in the group chat.", copyFail: "Couldn't copy.",
+    footer: "made for pointless arguments",
+    lang: "Português", dark: "☾ Dark mode", light: "☀ Light mode"
+  }
+};
+
+/* ---------- items: [emoji, pt-BR, en] ----------
+   Item ids = position in ALL (categories in ORDER, items in list order).
    Challenge links use them: only ever APPEND new items at the end of the last list. */
 const ITEMS = {
   trash: [
-    ["✈️","9/11"],["🚇","Pessoas fedidas no metro"],["💋","Um beijo de quem criou este site"],["💨","Peido no elevador"],["🦶","Unha do pé de outra pessoa"],
-    ["🚽","Cocó que não desce"],["🍝","Cabelo no prato"],["🎙️","Áudio de 7 minutos no WhatsApp"],["📱","Ex a mandar \"oi sumida\""],["🧦","Meia de 3 dias"],
-    ["👂","Cera de ouvido"],["🤮","Vomitar no Uber"],["🏊","Mijar na piscina"],["🚿","Fazer xixi no banho"],["🔴","Rebentar uma borbulha"],
-    ["😬","Ver os pais aos beijos"],["📸","Nude enviado para o grupo da família"],["👀","Dar match com o primo"],["🧅","Beijo com bafo de cebola"],["🧼","Pelo no sabonete"],
-    ["🚾","Casa de banho de festival"],["🛋️","Acordar no sofá de um estranho"],["🔋","Lamber uma pilha"],["🪰","Mosca na boca a andar de bicicleta"],["🦷","Bafo da manhã"],
-    ["🩲","Cuecas do avesso para durar mais um dia"],["⚰️","Funeral com open bar"],["🍔","Comer o resto do prato de um desconhecido"],["🐦","Pombo de Lisboa a comer vómito"],["🥵","Mão suada do chefe"],
-    ["🫠","Pastilha colada debaixo da mesa"],["🛁","Banho com a sogra"],["🍺","Arroto de cerveja na cara"],["🚬","Beijar um fumador"],["🧻","Acabar o papel a meio"],
-    ["📞","Ligarem-te a meio do cocó"],["🍑","Fio dental de homem"],["🦨","Chulé no avião"],["🌚","Pelos no mamilo"],["🎤","Gemer sem querer no ginásio"]
+    ["✈️","9/11","9/11"],["🚇","Gente fedida no metrô","Smelly people on the subway"],["💋","Um beijo de quem criou este site","A kiss from whoever made this site"],["💨","Peido no elevador","Farting in the elevator"],["🦶","Unha do pé de outra pessoa","Someone else's toenail"],
+    ["🚽","Cocô que não desce","Poop that won't flush"],["🍝","Cabelo na comida","Hair in your food"],["🎙️","Áudio de 7 minutos no WhatsApp","7-minute voice message"],["📱","Ex mandando \"oi sumida\"","Your ex texting \"hey stranger\""],["🧦","Meia de 3 dias","3-day-old socks"],
+    ["👂","Cera de ouvido","Earwax"],["🤮","Vomitar no Uber","Throwing up in an Uber"],["🏊","Fazer xixi na piscina","Peeing in the pool"],["🚿","Fazer xixi no banho","Peeing in the shower"],["🔴","Espremer espinha","Popping a pimple"],
+    ["😬","Ver os pais se beijando","Watching your parents make out"],["📸","Nude mandado no grupo da família","Nude sent to the family group chat"],["👀","Dar match com o primo","Matching with your cousin"],["🧅","Beijo com bafo de cebola","Onion-breath kiss"],["🧼","Pelo no sabonete","Hair on the soap"],
+    ["🚾","Banheiro químico de festival","Festival porta-potty"],["🛋️","Acordar no sofá de um estranho","Waking up on a stranger's couch"],["🔋","Lamber uma pilha","Licking a battery"],["🪰","Mosca na boca andando de bike","A fly in your mouth while cycling"],["🦷","Bafo matinal","Morning breath"],
+    ["🩲","Cueca do avesso pra durar mais um dia","Inside-out underwear for one more day"],["⚰️","Velório com open bar","Funeral with an open bar"],["🍔","Comer o resto do prato de um desconhecido","Eating a stranger's leftovers"],["🐦","Pombo comendo vômito","Pigeon eating vomit"],["🥵","Mão suada do chefe","Your boss's sweaty handshake"],
+    ["🫠","Chiclete grudado embaixo da mesa","Gum stuck under the table"],["🛁","Banho com a sogra","Bath with your mother-in-law"],["🍺","Arroto de cerveja na cara","Beer burp in your face"],["🚬","Beijar um fumante","Kissing a smoker"],["🧻","Acabar o papel no meio","Running out of toilet paper midway"],
+    ["📞","Te ligarem no meio do cocô","Getting a call mid-poop"],["🍑","Fio dental masculino","Men's thong"],["🦨","Chulé no avião","Smelly feet on a plane"],["🌚","Pelo no mamilo","Nipple hair"],["🎤","Gemer sem querer na academia","Accidentally moaning at the gym"]
   ],
   pessoas: [
-    ["👵","Sogra"],["💔","Ex tóxico"],["👶","Bebé a chorar no avião"],["👏","Quem bate palmas quando o avião aterra"],["🧠","Coach quântico"],
-    ["🔊","Quem ouve TikTok em alta voz no comboio"],["🥴","Bêbado que quer abraçar toda a gente"],["🧓","Tio do pavê"],["🔨","Vizinho que faz obras ao domingo"],["😮","Quem come de boca aberta"],
-    ["🪙","Amigo que vende cripto"],["🏜️","Influencer no Dubai"],["💸","Amigo que pede sempre dinheiro"],["🦸","Mãe"],["🧑‍💼","O teu chefe"],
-    ["🏋️","Gajo do ginásio que geme"],["🕵️","Quem lê e não responde"],["🎮","Puto de 12 anos no online"],["🧛","Vizinho de cima às 3h"],["🙋","Quem pergunta no fim da reunião"],
-    ["👮","Fiscal da EMEL"],["🚕","Taxista com opiniões"],["🕺","Quem dança mal com confiança"],["🤓","Colega que sabe tudo"],["🫦","Crush que nunca respondeu"]
+    ["👵","Sogra","Mother-in-law"],["💔","Ex tóxico","Toxic ex"],["👶","Bebê chorando no avião","Crying baby on a plane"],["👏","Quem bate palma quando o avião pousa","People who clap when the plane lands"],["🧠","Coach quântico","Quantum life coach"],
+    ["🔊","Quem ouve TikTok no viva-voz no ônibus","People blasting TikTok on the bus"],["🥴","Bêbado que quer abraçar todo mundo","Drunk who wants to hug everyone"],["🧓","Tio do pavê","Uncle with the dad jokes"],["🔨","Vizinho que faz obra no domingo","Neighbor renovating on a Sunday"],["😮","Quem come de boca aberta","Open-mouth chewers"],
+    ["🪙","Amigo que vende cripto","Friend who sells crypto"],["🏜️","Influencer em Dubai","Influencer in Dubai"],["💸","Amigo que sempre pede dinheiro","Friend who always borrows money"],["🦸","Mãe","Mom"],["🧑‍💼","Seu chefe","Your boss"],
+    ["🏋️","Cara da academia que geme","Gym guy who grunts"],["🕵️","Quem visualiza e não responde","People who leave you on read"],["🎮","Moleque de 12 anos no online","12-year-old in online games"],["🧛","Vizinho de cima às 3h","Upstairs neighbor at 3 a.m."],["🙋","Quem faz pergunta no fim da reunião","Person with a question at the end of the meeting"],
+    ["👮","Guarda de trânsito multando","Traffic warden writing tickets"],["🚕","Taxista com opinião sobre tudo","Taxi driver with opinions"],["🕺","Quem dança mal com confiança","Bad dancers with confidence"],["🤓","Colega que sabe tudo","Know-it-all coworker"],["🫦","Crush que nunca respondeu","Crush who never replied"]
   ],
   comida: [
-    ["🍕","Pizza com ananás"],["🥪","Francesinha às 4 da manhã"],["🍣","Sushi de bomba de gasolina"],["🥛","Leite estragado"],["🍜","Miojo cru"],
-    ["🥟","Coxinha de rodoviária"],["🥧","Pastel de nata"],["🫘","Feijoada de ontem"],["🌯","Kebab de madrugada"],["🥫","Sandes de atum da máquina"],
-    ["🍞","Pão com bolor (é só tirar a parte verde)"],["🍢","Croquete de tasca duvidosa"],["🐌","Caracóis"],["🐄","Tripas à moda do Porto"],["🥚","Ovo podre"],
-    ["✈️","Comida de avião"],["☕","Café requentado"],["🍅","Ketchup no esparguete"],["🍺","Cerveja quente"],["🍷","Vinho de pacote"]
+    ["🍕","Pizza com abacaxi","Pineapple pizza"],["🍔","X-tudo às 4 da manhã","Loaded burger at 4 a.m."],["🍣","Sushi de posto de gasolina","Gas station sushi"],["🥛","Leite estragado","Spoiled milk"],["🍜","Miojo cru","Raw instant noodles"],
+    ["🥟","Coxinha de rodoviária","Bus station snack"],["🥧","Pastel de nata","Pastel de nata"],["🫘","Feijoada de ontem","Yesterday's bean stew"],["🌯","Kebab de madrugada","3 a.m. kebab"],["🥫","Sanduíche de atum da máquina","Vending machine tuna sandwich"],
+    ["🍞","Pão mofado (é só tirar a parte verde)","Moldy bread (just cut off the green bit)"],["🍢","Salgado de boteco duvidoso","Sketchy bar snack"],["🐌","Escargot","Snails"],["🐄","Dobradinha","Tripe"],["🥚","Ovo podre","Rotten egg"],
+    ["✈️","Comida de avião","Airplane food"],["☕","Café requentado","Reheated coffee"],["🍅","Ketchup no macarrão","Ketchup on spaghetti"],["🍺","Cerveja quente","Warm beer"],["🍷","Vinho de caixinha","Boxed wine"]
   ],
   vida: [
-    ["📅","Segunda-feira"],["⏰","Despertador às 6h"],["📞","Reunião que podia ser email"],["🧾","IRS"],["🚿","Água fria no banho"],
-    ["🛏️","Sesta de domingo"],["🔌","Telemóvel com 1%"],["🦟","Mosquito às 3 da manhã"],["🎂","Fazer 30 anos"],["🏠","Renda em Lisboa"],
-    ["🍺","Ressaca de domingo"],["💸","Dia de pagamento"],["🦷","Dentista"],["🎉","Sexta às 18h"],["🛒","Supermercado ao sábado"],
-    ["🔑","Perder as chaves"],["🚌","Autocarro atrasado"],["🌧️","Chuva sem guarda-chuva"],["💤","Insónia"],["🧺","Dobrar roupa"]
+    ["📅","Segunda-feira","Monday"],["⏰","Despertador às 6h","6 a.m. alarm"],["📞","Reunião que podia ser um e-mail","Meeting that could've been an email"],["🧾","Imposto de renda","Tax season"],["🚿","Banho gelado","Cold shower"],
+    ["🛏️","Cochilo de domingo","Sunday nap"],["🔌","Celular com 1%","Phone at 1%"],["🦟","Pernilongo às 3 da manhã","Mosquito at 3 a.m."],["🎂","Fazer 30 anos","Turning 30"],["🏠","Aluguel","Rent"],
+    ["🍺","Ressaca de domingo","Sunday hangover"],["💸","Dia do pagamento","Payday"],["🦷","Dentista","Dentist"],["🎉","Sexta às 18h","Friday at 6 p.m."],["🛒","Mercado no sábado","Grocery store on Saturday"],
+    ["🔑","Perder as chaves","Losing your keys"],["🚌","Ônibus atrasado","Late bus"],["🌧️","Chuva sem guarda-chuva","Rain with no umbrella"],["💤","Insônia","Insomnia"],["🧺","Dobrar roupa","Folding laundry"]
   ],
   kinks: [
-    ["💦","Receber xixi"],["💩","Scat"],["🦶","Pés"],["🪢","Ser amarrado"],["🍑","Levar palmadas"],
-    ["👑","Dominar"],["🙇","Ser submisso"],["🎭","Roleplay"],["🦊","Furry"],["🌳","Sexo em público"],
-    ["👀","Ser observado"],["🔄","Swing"],["👥","Ménage"],["🎉","Orgia"],["🔗","Algemas"],
-    ["🙈","Venda nos olhos"],["🕯️","Cera quente"],["⛓️","Látex e couro"],["✊","Fisting"],["🍆","Pegging"],
-    ["🤝","Cuckold"],["🗯️","Humilhação verbal"],["🧔","Chamar \"daddy\""],["🐙","Tentáculos"],["🎈","Fetiche por balões"],
-    ["🍫","Comida na cama"],["👅","Beijo grego"],["🚗","Sexo no carro"],["🎥","Gravar"],["🖇️","Pinças nos mamilos"],
-    ["🦖","Vore"],["🧎","Garganta profunda"],["🛏️","Na cama dos pais"],["🏖️","Sexo na praia"],["🪶","Cócegas"]
+    ["💦","Receber xixi","Golden shower"],["💩","Scat","Scat"],["🦶","Pés","Feet"],["🪢","Ser amarrado","Being tied up"],["🍑","Levar tapa na bunda","Spanking"],
+    ["👑","Dominar","Dominating"],["🙇","Ser submisso","Being submissive"],["🎭","Roleplay","Roleplay"],["🦊","Furry","Furry"],["🌳","Sexo em público","Public sex"],
+    ["👀","Ser observado","Being watched"],["🔄","Swing","Swinging"],["👥","Ménage","Threesome"],["🎉","Orgia","Orgy"],["🔗","Algemas","Handcuffs"],
+    ["🙈","Venda nos olhos","Blindfold"],["🕯️","Cera quente","Hot wax"],["⛓️","Látex e couro","Latex and leather"],["✊","Fisting","Fisting"],["🍆","Pegging","Pegging"],
+    ["🤝","Cuckold","Cuckold"],["🗯️","Humilhação verbal","Verbal humiliation"],["🧔","Chamar de \"daddy\"","Calling someone \"daddy\""],["🐙","Tentáculos","Tentacles"],["🎈","Fetiche por balão","Balloon fetish"],
+    ["🍫","Comida na cama","Food play"],["👅","Beijo grego","Rimming"],["🚗","Sexo no carro","Car sex"],["🎥","Gravar","Filming it"],["🖇️","Pregador no mamilo","Nipple clamps"],
+    ["🦖","Vore","Vore"],["🧎","Garganta profunda","Deepthroat"],["🛏️","Na cama dos pais","In your parents' bed"],["🏖️","Sexo na praia","Beach sex"],["🪶","Cócegas","Tickling"]
   ]
 };
 const ORDER = ["trash","pessoas","comida","vida","kinks"];
-const ALL = ORDER.flatMap(k => ITEMS[k].map(it => ({ e: it[0], n: it[1], cat: k })));
-ALL.forEach((it, i) => it.id = i);
 const ADULT = "kinks";
+const ALL = ORDER.flatMap(k => ITEMS[k].map(it => ({ e: it[0], pt: it[1], en: it[2], cat: k })));
+ALL.forEach((it, i) => it.id = i);
 const N = 10;
 const $ = id => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ---------- language: device default, saved override ---------- */
+let lang;
+try { lang = localStorage.getItem("lang"); } catch {}
+if (lang !== "pt" && lang !== "en") lang = (navigator.languages || [navigator.language || "en"]).some(l => /^pt/i.test(l)) ? "pt" : "en";
+const t = () => T[lang];
+const nm = it => it[lang];
+
 let mode = "normal", deck = [], idx = 0, placed = Array(N).fill(null), busy = false;
-let rival = null; // {deck:[ids], scores:[score per deck position]} from a challenge link
+let rival = null;
+let adultOk = false;
+try { adultOk = sessionStorage.getItem("adult") === "1"; } catch {}
+
+function applyLang(){
+  const s = t();
+  document.documentElement.lang = s.htmlLang;
+  document.title = s.docTitle;
+  document.querySelectorAll("[data-t]").forEach(el => { el.innerHTML = s[el.dataset.t]; });
+  $("startBtn").textContent = rival ? s.accept : s.play;
+  $("langBtn").textContent = s.lang;
+  $("langBtn").setAttribute("lang", lang === "pt" ? "en" : "pt-BR");
+  setModeLabel();
+  if (!$("game").hidden && idx < N) { setCue(false); renderPad(); }
+  if (!$("result").hidden) renderResult(false);
+  if (!$("peek").hidden) renderBoard($("peekBoard"));
+}
 
 /* ---------- challenge link: ?d=ids&s=scores ---------- */
 function readLink(){
@@ -267,46 +332,38 @@ function readLink(){
 }
 function linkFor(){
   const d = deck.map(it => it.id.toString(36)).join(".");
-  const s = deck.map(it => { const sc = placed.findIndex(p => p === it) + 1; return sc === 10 ? "a" : sc; }).join("");
+  const s = deck.map(it => { const sc = placed.indexOf(it) + 1; return sc === 10 ? "a" : sc; }).join("");
   return location.origin + location.pathname + "?d=" + d + "&s=" + s;
 }
-
-/* ---------- intro ---------- */
-let adultOk = false;
-try { adultOk = sessionStorage.getItem("adult") === "1"; } catch {}
 const rivalAdult = () => rival && rival.deck.some(i => ALL[i].cat === ADULT);
-function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
+/* ---------- flow ---------- */
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function show(id){ ["intro","game","result"].forEach(s => $(s).hidden = s !== id); document.body.classList.toggle("playing", id === "game"); window.scrollTo(0, 0); }
 function start(fromRival){
   if (fromRival && rival) deck = rival.deck.map(i => ALL[i]);
-  else { rival = null; const pool = ALL.filter(it => (mode === "kink") === (it.cat === ADULT)); deck = shuffle([...pool]).slice(0, N); }
+  else { const pool = ALL.filter(it => (mode === "kink") === (it.cat === ADULT)); deck = shuffle([...pool]).slice(0, N); }
   idx = 0; placed = Array(N).fill(null); busy = false;
-  show("game"); renderBoard($("board"), true); showCue();
+  show("game"); setCue(true); renderPad();
 }
-function show(id){ ["intro","game","result"].forEach(s => $(s).hidden = s !== id); document.body.classList.toggle("playing", id === "game"); window.scrollTo(0, 0); }
 
 /* ---------- game ---------- */
-function showCue(){
+function setCue(anim){
   const it = deck[idx];
-  $("cueEmoji").textContent = it.e; $("cueName").textContent = it.n;
-  const c = $("cue"); c.classList.remove("in"); void c.offsetWidth; c.classList.add("in");
+  $("cueEmoji").textContent = it.e; $("cueName").textContent = nm(it);
+  if (anim) { const c = $("cue"); c.classList.remove("in"); void c.offsetWidth; c.classList.add("in"); }
   $("count").innerHTML = `${idx + 1}<small> / ${N}</small>`;
-  $("ticks").innerHTML = Array.from({ length: N }, (_, i) => `<i class="${i < idx ? "done" : i === idx ? "now" : ""}"></i>`).join("");
+  $("peekBtn").textContent = t().peek(idx);
 }
-function renderBoard(el, live, just){
-  el.innerHTML = "";
+function renderPad(just){
+  const pad = $("pad"); pad.innerHTML = "";
   for (let s = 1; s <= N; s++) {
     const it = placed[s - 1];
-    const row = document.createElement(live && !it ? "button" : "div");
-    row.className = "line " + (it ? "used" : "empty") + (s === just ? " just" : "");
-    let extra = "";
-    if (!live && rival && rival.scores && it) {
-      const theirs = rival.scores[rival.deck.indexOf(it.id)];
-      if (theirs) extra = `<span class="theirs">amigo: ${theirs}</span>`;
-    }
-    row.innerHTML = `<span class="paddle">${s}</span><span class="entry">${it ? `<span class="pen">${it.e} ${it.n}</span>${extra}` : ""}</span>`;
-    if (live && !it) { row.setAttribute("aria-label", `Dar nota ${s}`); row.onclick = () => place(s); }
-    el.appendChild(row);
+    const b = document.createElement("button");
+    b.className = "key" + (s === just ? " just" : "");
+    if (it) { b.disabled = true; b.innerHTML = `<span class="num">${s}</span><span class="em">${it.e}</span>`; b.setAttribute("aria-label", t().used(s, nm(it))); }
+    else { b.innerHTML = `<span class="num">${s}</span>`; b.setAttribute("aria-label", t().place(s)); b.onclick = () => place(s); }
+    pad.appendChild(b);
   }
 }
 function place(s){
@@ -314,60 +371,79 @@ function place(s){
   busy = true;
   placed[s - 1] = deck[idx];
   if (navigator.vibrate) navigator.vibrate(12);
-  renderBoard($("board"), true, s);
+  renderPad(s);
   idx++;
-  setTimeout(() => { busy = false; idx < N ? showCue() : finish(); }, reduce ? 0 : 320);
+  setTimeout(() => { busy = false; idx < N ? setCue(true) : finish(); }, reduce ? 0 : 280);
 }
 document.addEventListener("keydown", e => {
-  if ($("game").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!$("peek").hidden && e.key === "Escape") return closePeek();
+  if ($("game").hidden || !$("peek").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
   const s = e.key === "0" ? 10 : parseInt(e.key, 10);
   if (s >= 1 && s <= 10) place(s);
 });
 
+/* ---------- sheet ---------- */
+function renderBoard(el, withRival){
+  el.innerHTML = "";
+  for (let s = 1; s <= N; s++) {
+    const it = placed[s - 1];
+    const row = document.createElement("div");
+    row.className = "line " + (it ? "used" : "empty");
+    let extra = "";
+    if (withRival && rival && rival.scores && it) {
+      const theirs = rival.scores[rival.deck.indexOf(it.id)];
+      if (theirs) extra = `<span class="theirs">${t().friend}: ${theirs}</span>`;
+    }
+    row.innerHTML = `<span class="paddle">${s}</span><span class="entry">${it ? `<span class="pen"></span>${extra}` : ""}</span>`;
+    if (it) row.querySelector(".pen").textContent = `${it.e} ${nm(it)}`;
+    el.appendChild(row);
+  }
+}
+let lastFocus = null;
+function openPeek(){ lastFocus = document.activeElement; renderBoard($("peekBoard")); $("peek").hidden = false; $("peekClose").focus(); }
+function closePeek(){ $("peek").hidden = true; if (lastFocus) lastFocus.focus(); }
+$("peek").addEventListener("click", e => { if (e.target === $("peek")) closePeek(); });
+
 /* ---------- result ---------- */
-const VERDICTS = [
-  "Opiniões fortes. Ninguém pediu.",
-  "Isto vai dar discussão no grupo.",
-  "Ranking certificado por ninguém.",
-  "Arrependimento estimado: 7 em 10.",
-  "Um júri difícil de agradar.",
-  "Juras que o próximo ia ser pior."
-];
+let verdictIdx = 0;
 function finish(){
+  verdictIdx = Math.floor(Math.random() * T.pt.verdicts.length);
   show("result");
-  $("verdict").textContent = VERDICTS[Math.floor(Math.random() * VERDICTS.length)];
   const st = $("stamp"); st.classList.remove("in"); void st.offsetWidth; st.classList.add("in");
+  renderResult(true);
+}
+function renderResult(){
+  $("verdict").textContent = t().verdicts[verdictIdx];
   if (rival && rival.scores) {
     let same = 0, dist = 0;
     deck.forEach(it => { const mine = placed.indexOf(it) + 1, theirs = rival.scores[rival.deck.indexOf(it.id)]; if (mine === theirs) same++; dist += Math.abs(mine - theirs); });
-    const pct = Math.round(100 - dist / 50 * 100); // 50 = maior distância possível com 1..10
-    $("vs").innerHTML = `Sintonia com o teu amigo: <b>${Math.max(0, pct)}%</b> · ${same} ${same === 1 ? "nota igual" : "notas iguais"}`;
-    $("vs").hidden = false;
+    const pct = Math.max(0, Math.round(100 - dist / 50 * 100)); // 50 = largest possible distance for 1..10
+    $("vs").innerHTML = t().vs(pct, same); $("vs").hidden = false;
   } else $("vs").hidden = true;
-  renderBoard($("finalBoard"), false);
+  renderBoard($("finalBoard"), true);
 }
 function shareText(){
-  let t = "🎲 Rating às Cegas — a minha folha (1 = preferido):\n\n";
-  for (let s = 1; s <= N; s++) t += `${s}. ${placed[s - 1].e} ${placed[s - 1].n}\n`;
-  return t + "\nAs mesmas 10 coisas, às cegas. Desafio-te:\n" + linkFor();
+  let s = t().shareHead + "\n\n";
+  for (let i = 1; i <= N; i++) s += `${i}. ${placed[i - 1].e} ${nm(placed[i - 1])}\n`;
+  return s + "\n" + t().shareDare + "\n" + linkFor();
 }
 async function share(){
   const text = shareText();
   if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === "AbortError") return; } }
-  try { await navigator.clipboard.writeText(text); toast("Copiado. Cola no grupo."); }
-  catch { toast("Não deu para copiar."); }
+  try { await navigator.clipboard.writeText(text); toast(t().copied); }
+  catch { toast(t().copyFail); }
 }
-let tt; function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2200); }
+let tt; function toast(m){ const el = $("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200); }
 
 /* ---------- dark mode ---------- */
-function setMode(m){
-  document.documentElement.dataset.theme = m;
-  $("modeBtn").textContent = m === "dark" ? "☀ Modo claro" : "☾ Modo escuro";
-  $("modeBtn").setAttribute("aria-pressed", m === "dark");
-  document.querySelector('meta[name="theme-color"]').content = m === "dark" ? "#14120e" : "#f1ece2";
+function setModeLabel(){
+  const dark = document.documentElement.dataset.theme === "dark";
+  $("modeBtn").textContent = dark ? t().light : t().dark;
+  $("modeBtn").setAttribute("aria-pressed", dark);
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#14120e" : "#f1ece2";
 }
-$("modeBtn").onclick = () => { const m = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; setMode(m); try { localStorage.setItem("mode", m); } catch {} };
-setMode(document.documentElement.dataset.theme);
+$("modeBtn").onclick = () => { const m = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = m; setModeLabel(); try { localStorage.setItem("mode", m); } catch {} };
+$("langBtn").onclick = () => { lang = lang === "pt" ? "en" : "pt"; try { localStorage.setItem("lang", lang); } catch {} applyLang(); };
 
 /* ---------- boot ---------- */
 readLink();
@@ -378,21 +454,19 @@ function go(m){
   if (adult && !adultOk) { showGate(true); return; }
   start(!!rival);
 }
-if (rival) {
-  $("dare").hidden = false;
-  $("dare").textContent = "Foste desafiado: vais ter as mesmas 10 coisas, pela mesma ordem. No fim vês a vossa sintonia.";
-  $("startBtn").textContent = "Aceitar desafio";
-  $("kinkBtn").hidden = true;
-}
+if (rival) { $("dare").hidden = false; $("kinkBtn").hidden = true; }
 $("startBtn").onclick = () => go("normal");
 $("kinkBtn").onclick = () => go("kink");
 $("gateBtn").onclick = () => { adultOk = true; try { sessionStorage.setItem("adult", "1"); } catch {} showGate(false); go(rival ? mode : "kink"); };
 $("gateNo").onclick = () => showGate(false);
+$("peekBtn").onclick = openPeek;
+$("peekClose").onclick = closePeek;
 $("againBtn").onclick = () => {
-  if (rival) { rival = null; history.replaceState(null, "", location.pathname); $("dare").hidden = true; $("startBtn").textContent = "Jogar"; $("kinkBtn").hidden = false; }
+  if (rival) { rival = null; history.replaceState(null, "", location.pathname); $("dare").hidden = true; $("kinkBtn").hidden = false; applyLang(); }
   start(false);
 };
 $("shareBtn").onclick = share;
+applyLang();
 </script>
 </body>
 </html>

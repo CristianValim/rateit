@@ -114,7 +114,7 @@ It rejects the dark neon "party game" look: no glow, no gradients, no rounded bu
 
 ## Layout
 
-One centred column, max 480px, 16px gutter, safe-area padding. Game screen: top bar (counter + 10 progress ticks), cue card, then the scoresheet of 10 lines, 1 at the top. While playing, the game is locked to 100dvh: the cue card keeps its size and the ten lines share the remaining height equally, so nothing ever scrolls. The footer is hidden during a round.
+One centred column, max 480px, 16px gutter, safe-area padding. Game screen (layout B, "Teclado"): top bar (counter + "see my sheet" link), the cue card taking all free height, a one-line scale reminder (1 = favourite · 10 = rock bottom), then a 2×5 keypad of 64px keys (54px under 700px height). While playing, the screen is locked to 100dvh and the footer is hidden. The sheet is a bottom sheet over a dimmed page, opened from the link.
 
 ## Dark Mode
 
@@ -134,7 +134,10 @@ Square corners for sheets and buttons (0px). Score paddles get a 4px radius, lik
 
 ## Components
 
-### Score line (signature)
+### Keypad (signature)
+Ten square keys, 1–10 in reading order, 3px black frame with a hard 3px offset shadow. Free: sheet with a black numeral (hover: highlighter). Used: solid Press Black, already "pressed" (offset collapsed), small struck-through numeral over the item's emoji. Disabled, never removed, so the positions never move.
+
+### Score line
 A paddle (52×40, numeral) and a writing line. Empty: sheet paddle with black frame, dashed light rule; hover/focus fills the line with highlighter. Used: paddle turns solid black with a sheet numeral, and the item is written in red marker with a left-to-right reveal (240ms).
 
 ### Cue card

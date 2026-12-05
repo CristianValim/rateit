@@ -28,14 +28,14 @@ Blind ranking is a known format from video and social media, usually played by h
 
 - One-handed on a phone; desktop also works (tap/click, or number keys 1–9 and 0 for 10).
 - Two modes only, no theme picking: "Jogar" (all normal items mixed) and "🔞 Modo kink" (kinks only). Kink mode sits behind an 18+ confirmation (remembered for the browser session); a challenge link with kink items asks for it too.
-- During a round the whole game (cue card + all ten places) fits in one phone screen, no scrolling.
+- Game screen = layout B "Teclado": a big cue card and a 2×5 keypad (1–10). The sheet stays hidden during the round ("Ver minha folha" opens it as a bottom sheet). Used keys go black with the number struck through and the item's emoji. Everything fits one phone screen, no scrolling.
 - Light and dark mode: follows the system setting, with a toggle in the footer remembered in localStorage.
 - Sharing: plain text (works in WhatsApp) through the phone share sheet, or copied to the clipboard. The text includes a challenge link (`?d=` with item ids) that loads the same ten things in the same order.
 - No storage needed; a round is short-lived.
 
 ## Capabilities and Constraints
 
-- Interface language: Portuguese (written so it reads naturally in Portugal and Brazil). Product name: "Rating às Cegas"; repository `rateit`.
+- Languages: Brazilian Portuguese (pt-BR) and English, both complete (interface, items, share text). Default = the device language (any `pt*` → Portuguese, anything else → English); a footer button switches and the choice is saved in localStorage. Product name: "Rating às Cegas" / "Blind Rating"; repository `rateit`.
 - Content: about 140 deliberately trashy items with an emoji each: gross, absurd and dark humour (the owner's call, e.g. "9/11"), plus a kinks list of consensual adult acts only. Never minors, animals or non-consent.
 - Item ids are their position in the flattened `ITEMS` lists (order: trash, pessoas, comida, vida, kinks) and are used by challenge links: only append new items at the end of the last list, or add a new category at the end of `ORDER` (see README).
 
