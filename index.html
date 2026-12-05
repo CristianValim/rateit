@@ -73,9 +73,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sheet-rules .n{font:18px/1 var(--f-print);text-align:center;align-self:stretch;display:grid;place-items:center;border-right:var(--rule);margin-right:14px}
 .sheet-rules b{font-weight:700}
 .dare{border:var(--rule);background:var(--hl);color:#17140f;padding:12px 14px;font-weight:600;transform:rotate(-1deg)}
-.adult-label{margin-top:16px;color:var(--red-d)}
-.chip.adult{border-color:var(--red-d);color:var(--red-d)}
-.chip.adult[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fffdf8}
+.modes{display:grid;gap:12px}
+.btn.adult{border-color:var(--red-d);color:var(--red-d);box-shadow:3px 3px 0 var(--red-d)}
+.gate-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gate{border:3px solid var(--red);background:var(--sheet);padding:14px;display:grid;gap:12px}
 .themes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:0;background:var(--sheet);font:600 15px/1 var(--f-body)}
@@ -143,9 +143,14 @@ button.line.empty:active .entry{background:var(--hl)}
 footer{padding-top:18px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft)}
 .mode{height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font:600 14px var(--f-body)}
 
+body.playing .wrap{height:100dvh;min-height:0}
+body.playing footer{display:none}
+body.playing #game{min-height:0}
+body.playing .board{flex:1;min-height:0}
+body.playing .line{flex:1 1 0;min-height:0}
 @media (max-height:700px){
   .line{min-height:40px}.paddle{font-size:19px}.pen{font-size:17px}
-  .cue{min-height:120px;padding:22px 16px 16px}.cue .emoji{font-size:36px}
+  .cue{min-height:104px;padding:20px 14px 12px;gap:4px}.cue .emoji{font-size:32px}.cue .name{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -158,20 +163,17 @@ footer{padding-top:18px;display:flex;flex-direction:column;align-items:center;ga
     <p class="dare" id="dare" hidden></p>
     <ol class="sheet-rules">
       <li><span class="n">1</span><span>Vão aparecer <b>10 coisas</b>, uma de cada vez.</span></li>
-      <li><span class="n">2</span><span>Dá a cada uma uma nota de <b>1 a 10</b>. Cada nota <b>só uma vez</b>.</span></li>
+      <li><span class="n">2</span><span>Põe cada uma num lugar: <b>1 é o teu preferido</b>, 10 é o fundo do poço. Cada lugar <b>só uma vez</b>.</span></li>
       <li><span class="n">3</span><span><b>Não dá para mudar.</b> E não sabes o que vem a seguir.</span></li>
     </ol>
-    <div id="themeBox">
-      <p class="label">Tema</p>
-      <div class="themes" id="themes"></div>
-      <p class="label adult-label">Só adultos</p>
-      <div class="themes" id="adultTab"></div>
-    </div>
     <div class="gate" id="gate" hidden>
-      <p><b>Conteúdo para adultos.</b> Fetiches e sexo, em modo piada. Só para maiores de 18.</p>
-      <button class="btn small" id="gateBtn">Tenho 18 anos ou mais</button>
+      <p><b>Modo kink: só para adultos.</b> Fetiches e sexo, em modo piada. Confirmas que tens 18 anos ou mais?</p>
+      <div class="gate-actions"><button class="btn small primary" id="gateBtn">Tenho 18+</button><button class="btn small" id="gateNo">Voltar</button></div>
     </div>
-    <button class="btn primary" id="startBtn">Começar</button>
+    <div class="modes" id="modes">
+      <button class="btn primary" id="startBtn">Jogar</button>
+      <button class="btn adult" id="kinkBtn">🔞 Modo kink</button>
+    </div>
   </section>
 
   <section id="game" hidden>
@@ -181,8 +183,7 @@ footer{padding-top:18px;display:flex;flex-direction:column;align-items:center;ga
     </div>
     <div class="cue" id="cue" aria-live="polite"><div class="emoji" id="cueEmoji"></div><div class="name" id="cueName"></div></div>
     <div class="board" id="board"></div>
-    <p class="hint">Toca na nota. No computador: teclas 1–9 e 0 = 10.</p>
-  </section>
+      </section>
 
   <section id="result" hidden>
     <div class="res-head">
@@ -248,13 +249,12 @@ const ITEMS = {
 const ORDER = ["trash","pessoas","comida","vida","kinks"];
 const ALL = ORDER.flatMap(k => ITEMS[k].map(it => ({ e: it[0], n: it[1], cat: k })));
 ALL.forEach((it, i) => it.id = i);
-const THEMES = [["tudo","Tudo"],["trash","Trash"],["pessoas","Pessoas"],["comida","Comida"],["vida","Vida adulta"]];
 const ADULT = "kinks";
 const N = 10;
 const $ = id => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let theme = "tudo", deck = [], idx = 0, placed = Array(N).fill(null), busy = false;
+let mode = "normal", deck = [], idx = 0, placed = Array(N).fill(null), busy = false;
 let rival = null; // {deck:[ids], scores:[score per deck position]} from a challenge link
 
 /* ---------- challenge link: ?d=ids&s=scores ---------- */
@@ -274,23 +274,16 @@ function linkFor(){
 /* ---------- intro ---------- */
 let adultOk = false;
 try { adultOk = sessionStorage.getItem("adult") === "1"; } catch {}
-function renderThemes(){
-  $("themes").innerHTML = THEMES.map(([k, l]) => `<button class="chip" aria-pressed="${k === theme}" data-k="${k}">${l}</button>`).join("");
-  $("adultTab").innerHTML = `<button class="chip adult" aria-pressed="${theme === ADULT}" data-k="${ADULT}">🔞 Kinks</button>`;
-  document.querySelectorAll("#themes .chip, #adultTab .chip").forEach(c => c.onclick = () => { theme = c.dataset.k; renderThemes(); });
-  updateGate();
-}
-function needsGate(){ return !adultOk && (rival ? rival.deck.some(i => ALL[i].cat === ADULT) : theme === ADULT); }
-function updateGate(){ const g = needsGate(); $("gate").hidden = !g; $("startBtn").disabled = g; }
+const rivalAdult = () => rival && rival.deck.some(i => ALL[i].cat === ADULT);
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 function start(fromRival){
   if (fromRival && rival) deck = rival.deck.map(i => ALL[i]);
-  else { rival = null; const pool = theme === "tudo" ? ALL.filter(it => it.cat !== ADULT) : ALL.filter(it => it.cat === theme); deck = shuffle([...pool]).slice(0, N); }
+  else { rival = null; const pool = ALL.filter(it => (mode === "kink") === (it.cat === ADULT)); deck = shuffle([...pool]).slice(0, N); }
   idx = 0; placed = Array(N).fill(null); busy = false;
   show("game"); renderBoard($("board"), true); showCue();
 }
-function show(id){ ["intro","game","result"].forEach(s => $(s).hidden = s !== id); window.scrollTo(0, 0); }
+function show(id){ ["intro","game","result"].forEach(s => $(s).hidden = s !== id); document.body.classList.toggle("playing", id === "game"); window.scrollTo(0, 0); }
 
 /* ---------- game ---------- */
 function showCue(){
@@ -302,7 +295,7 @@ function showCue(){
 }
 function renderBoard(el, live, just){
   el.innerHTML = "";
-  for (let s = N; s >= 1; s--) {
+  for (let s = 1; s <= N; s++) {
     const it = placed[s - 1];
     const row = document.createElement(live && !it ? "button" : "div");
     row.className = "line " + (it ? "used" : "empty") + (s === just ? " just" : "");
@@ -354,8 +347,8 @@ function finish(){
   renderBoard($("finalBoard"), false);
 }
 function shareText(){
-  let t = "🎲 Rating às Cegas — a minha folha:\n\n";
-  for (let s = N; s >= 1; s--) t += `${s}. ${placed[s - 1].e} ${placed[s - 1].n}\n`;
+  let t = "🎲 Rating às Cegas — a minha folha (1 = preferido):\n\n";
+  for (let s = 1; s <= N; s++) t += `${s}. ${placed[s - 1].e} ${placed[s - 1].n}\n`;
   return t + "\nAs mesmas 10 coisas, às cegas. Desafio-te:\n" + linkFor();
 }
 async function share(){
@@ -378,17 +371,27 @@ setMode(document.documentElement.dataset.theme);
 
 /* ---------- boot ---------- */
 readLink();
-renderThemes();
+function showGate(on){ $("gate").hidden = !on; $("modes").hidden = on; }
+function go(m){
+  mode = m;
+  const adult = rival ? rivalAdult() : m === "kink";
+  if (adult && !adultOk) { showGate(true); return; }
+  start(!!rival);
+}
 if (rival) {
   $("dare").hidden = false;
   $("dare").textContent = "Foste desafiado: vais ter as mesmas 10 coisas, pela mesma ordem. No fim vês a vossa sintonia.";
-  $("themeBox").hidden = true;
   $("startBtn").textContent = "Aceitar desafio";
-  updateGate();
+  $("kinkBtn").hidden = true;
 }
-$("startBtn").onclick = () => { if (!needsGate()) start(!!rival); };
-$("gateBtn").onclick = () => { adultOk = true; try { sessionStorage.setItem("adult", "1"); } catch {} updateGate(); };
-$("againBtn").onclick = () => { rival = null; history.replaceState(null, "", location.pathname); $("dare").hidden = true; $("themeBox").hidden = false; $("startBtn").textContent = "Começar"; updateGate(); if (!needsGate()) start(false); else show("intro"); };
+$("startBtn").onclick = () => go("normal");
+$("kinkBtn").onclick = () => go("kink");
+$("gateBtn").onclick = () => { adultOk = true; try { sessionStorage.setItem("adult", "1"); } catch {} showGate(false); go(rival ? mode : "kink"); };
+$("gateNo").onclick = () => showGate(false);
+$("againBtn").onclick = () => {
+  if (rival) { rival = null; history.replaceState(null, "", location.pathname); $("dare").hidden = true; $("startBtn").textContent = "Jogar"; $("kinkBtn").hidden = false; }
+  start(false);
+};
 $("shareBtn").onclick = share;
 </script>
 </body>

@@ -16,7 +16,7 @@ Friends killing time together or in a group chat, mostly on a phone. They play f
 
 ## Product Purpose
 
-A blind ranking game. Ten random things appear one at a time; the player gives each one a score from 1 to 10. Every score can be used only once and nothing can be moved afterwards. Because the next thing is unknown, early choices go wrong in funny ways, and that is the whole joke.
+A blind ranking game. Ten random things appear one at a time; the player puts each one in a place from 1 (favourite) to 10 (the bottom). Every place can be used only once and nothing can be moved afterwards. Because the next thing is unknown, early choices go wrong in funny ways, and that is the whole joke.
 
 Success: a round takes under a minute, and the result gets pasted into a group chat with a challenge link.
 
@@ -27,7 +27,8 @@ Blind ranking is a known format from video and social media, usually played by h
 ## Operating Context
 
 - One-handed on a phone; desktop also works (tap/click, or number keys 1–9 and 0 for 10).
-- Themes: Tudo (everything except adult), Trash, Pessoas, Comida, Vida adulta. A separate "Só adultos" tab holds Kinks; it sits behind an 18+ confirmation (remembered for the browser session), and a challenge link containing adult items asks for the same confirmation.
+- Two modes only, no theme picking: "Jogar" (all normal items mixed) and "🔞 Modo kink" (kinks only). Kink mode sits behind an 18+ confirmation (remembered for the browser session); a challenge link with kink items asks for it too.
+- During a round the whole game (cue card + all ten places) fits in one phone screen, no scrolling.
 - Light and dark mode: follows the system setting, with a toggle in the footer remembered in localStorage.
 - Sharing: plain text (works in WhatsApp) through the phone share sheet, or copied to the clipboard. The text includes a challenge link (`?d=` with item ids) that loads the same ten things in the same order.
 - No storage needed; a round is short-lived.

@@ -80,7 +80,7 @@ It rejects the dark neon "party game" look: no glow, no gradients, no rounded bu
 **Key Characteristics:**
 - One stock (paper), one printing ink (black), one marker ink (red), one highlighter (yellow).
 - Printed things are heavy and upright (Bowlby One); written things are handwritten (Permanent Marker).
-- The sheet always shows 10 at the top and 1 at the bottom.
+- The sheet always shows 1 (favourite) at the top and 10 (the bottom) at the bottom.
 
 ## Colors
 
@@ -114,13 +114,13 @@ It rejects the dark neon "party game" look: no glow, no gradients, no rounded bu
 
 ## Layout
 
-One centred column, max 480px, 16px gutter, safe-area padding. Game screen: top bar (counter + 10 progress ticks), cue card, then the scoresheet of 10 lines, 10 at the top. Lines are 48px tall (40px under 700px viewport height) so the whole sheet fits a phone without scrolling.
+One centred column, max 480px, 16px gutter, safe-area padding. Game screen: top bar (counter + 10 progress ticks), cue card, then the scoresheet of 10 lines, 1 at the top. While playing, the game is locked to 100dvh: the cue card keeps its size and the ten lines share the remaining height equally, so nothing ever scrolls. The footer is hidden during a round.
 
 ## Dark Mode
 
 "Lights off at the judges' table." Same system, inverted stock: paper #14120e, sheet #211d17, ink #f1ece2, soft ink #a99f90, rule light #3e382e, marker red brightened to #ff5b4f (red deep #ff7a6e). Highlighter stays #ffd84a and any text on it is always #17140f; the hover fill on an empty line drops to 22% highlighter. Multiply blends (tape, stamp) switch to normal, because multiply vanishes on dark stock. It follows `prefers-color-scheme` until the player picks a mode in the footer.
 
-**The Adult Tab Rule.** The adult category is set apart: its own "Só adultos" label and chip in Red Deep outline, solid red when selected, and the start button stays disabled until the 18+ box is confirmed.
+**The Adult Tab Rule.** Kink mode is its own button under "Jogar", outlined in Red Deep, and opens the 18+ confirmation before any item is shown.
 
 ## Elevation & Depth
 
@@ -152,7 +152,7 @@ House ease `cubic-bezier(.16,1,.3,1)`, 180–320ms, no bounce. `prefers-reduced-
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep 10 at the top and 1 at the bottom, always.
+- **Do** keep 1 at the top and 10 at the bottom, always.
 - **Do** write the player's entries in red marker, and only those.
 - **Do** give every tap target at least 44px and a visible focus (3px highlighter outline + black inner).
 
